@@ -1,0 +1,34 @@
+MẪU LỆNH TIẾNG VIỆT - SMART LIGHT ESP32-S3
+
+Nhấn nút 🎙 BẮT ĐẦU NÓI LỆNH trên giao diện, sau đó đọc 1 câu:
+
+Bật đèn vùng cuối lớp năm mươi phần trăm
+Tắt đèn vùng cuối lớp
+Bật đèn dãy bàn trái ba mươi phần trăm
+Bật đèn dãy bàn giữa bảy mươi lăm phần trăm
+Bật đèn dãy bàn phải sáu mươi phần trăm
+Bật đèn máy chiếu một trăm phần trăm
+Bật đèn bục giảng hai mươi phần trăm
+Bật đèn bục giảng và máy chiếu bảy mươi phần trăm
+Bật tất cả một trăm phần trăm
+Tắt tất cả
+Tăng đèn giữa lớp mười phần trăm
+Giảm đèn bên phải mười lăm phần trăm
+Trạng thái đèn
+Hướng dẫn
+
+BROWSER: thử Chrome/Edge; cho phép truy cập microphone.
+Trình duyệt có thể dùng dịch vụ nhận diện trực tuyến, nên có thể cần Internet.
+Lệnh sẽ được gửi tự động sau khi nhận diện xong một câu.
+Nếu câu nghe nhầm, hệ thống có thể từ chối hoặc điều khiển sai ý;
+cần theo dõi nội dung nhận diện trước và trong khi vận hành.
+Khi tắt micro trước khi nhận diện xong, không gửi lệnh.
+Không thể xác nhận đèn vật lý sáng/tắt chỉ bằng ACK UART.
+
+GIỌNG NÓI PHẢN HỒI: THỰC HIỆN LỆNH TRƯỚC – TRẢ LỜI SAU
+- Bạn nói: Bật đèn vùng cuối lớp 50 phần trăm
+- Python gửi PWM đến ESP32 ngay; ESP32 trả ACK.
+- Sau ACK, trợ lý nói: Được rồi, đã bật đèn vùng cuối lớp ở mức 50 phần trăm.
+- Không nói câu kỹ thuật "ESP32 đã thực thi/xác nhận lệnh" nữa.
+- Nếu không nhận ACK, chỉ báo lỗi, không báo đã bật đèn.
+- Nút DỪNG ĐỌC PHẢN HỒI chỉ ngắt âm thanh, không thu hồi lệnh đã gửi.

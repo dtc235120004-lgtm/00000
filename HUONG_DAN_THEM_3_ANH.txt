@@ -1,0 +1,24 @@
+HƯỚNG DẪN ĐẶT 3 ẢNH VÀO SMART LIGHT ICTU
+==========================================
+
+1. MỞ:  static\custom\logo\
+   → Kéo ảnh logo trường PNG/JPG/JPEG, tên bất kỳ.
+
+2. MỞ:  static\custom\anh_sinh_vien\
+   → Kéo ảnh sinh viên PNG/JPG/JPEG, tên bất kỳ.
+
+3. MỞ:  static\custom\id_sinh_vien\
+   → Kéo ảnh mã sinh viên PNG/JPG/JPEG, tên bất kỳ.
+
+VÍ DỤ:
+  static\custom\logo\logo ICTU mới.PNG
+  static\custom\anh_sinh_vien\ảnh của tôi.jpeg
+  static\custom\id_sinh_vien\mã SV.JPG
+
+MỖI THƯ MỤC CHỈ ĐỂ 1 ẢNH. Nếu nhiều ảnh, chương trình chọn ảnh có tên
+đứng đầu khi sắp xếp theo bảng chữ cái.
+
+Không cần chỉnh sửa HTML, Python hay đặt tên theo quy ước.
+Chạy start_windows.bat và mở http://127.0.0.1:5000 rồi bấm Ctrl+F5.
+
+GHI CHÚ: File THEM_ANH_VAO_DAY.txt nằm trong mỗi thư mục chỉ là hướng dẫn.

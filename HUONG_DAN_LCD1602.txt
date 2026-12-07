@@ -1,0 +1,58 @@
+SMART LIGHT ICTU - LCD 1602 I2C + ESP32-S3-EYE
+=============================================
+Firmware: firmware/SmartLight_ESP32/SmartLight_ESP32.ino
+Thư viện I2C LCD tích hợp: firmware/SmartLight_ESP32/lcd1602_i2c.h
+
+CANH BAO QUAN TRONG:
+GPIO47 va GPIO21 tren ESP32-S3-EYE duoc dung cho man hinh SPI 1.3 inch NGUYEN BAN.
+PHAI NGAT/THAO man SPI goc de su dung 2 GPIO nay cho LCD 1602 I2C.
+KHONG dau 2 man hinh cung luc vao 2 GPIO do.
+
+GPIO47 --> SDA (qua chuyen muc hai chieu neu backpack keo len 5V)
+GPIO21 --> SCL (qua chuyen muc hai chieu neu backpack keo len 5V)
+GND    --> GND
+LCD VCC --> nguon dung theo module (phu hop 5V voi backpack thong dung)
+ESP32-S3 khong chiu duoc 5V truc tiep tai GPIO.
+
+LCD phai la LCD 16x2 HD44780 co backpack I2C PCF8574, mapping thong dung
+P0=RS, P1=RW, P2=EN, P3=den nen, P4..P7=du lieu. Driver tu quet 0x20..0x27,
+0x38..0x3F (bao gom 0x27, 0x3F). Neu khong hien thi, xoay bien tro do tuong phan tren I2C backpack.
+
+Mau hien thi (toi da 16 ky tu/dong):
+[MAC DINH]
+ICTU SMART LIGHT
+MANUAL LED: 3/6
+
+[SAU LENH: BAT CUOI TRAI GIUA 50%]
+BAT 3 VUNG: 50%
+CUOI TRAI GIUA
+
+[BA VUNG SANG KHAC NHAU: trang 1]
+CUOI LOP: 50%
+BEN TRAI: 70%
+
+[trang 2]
+GIUA LOP: 30%
+3 VUNG DA SET
+
+Trang thong bao duoc hien khoang 6 giay. Khac muc sang: luan phien 2 giay/trang.
+Ve mac dinh: luan phien 4 giay giua tong quan va thong tin ROI/camera/FPS.
+Khong doi giọng noi: ESP32 thuc hien lenh, Python nhan ACK, moi phan hoi giong noi.
+
+Cai Arduino IDE:
+- Arduino-ESP32 core 3.3.12, board ESP32S3 Dev Module
+- Flash 16MB / PSRAM OPI neu dung chip ESP32-S3 N16R8 nhu code goc; nhin module thuc te de chon dung.
+- USB CDC On Boot Disabled neu su dung CH340/CP210x va UART0
+- Upload speed 115200; UART CHAY THAT 921600.
+- Nap ca .ino va header .h canh nhau trong cung thu muc sketch.
+
+Trinh tu:
+1) Thao LCD SPI 1.3 inch goc neu dang gan, kiem tra chan.
+2) Dau I2C + nguon LCD, su dung chuyen muc 3.3V/5V khi can.
+3) Nap firmware (Arduino IDE); dong Serial Monitor.
+4) Chay setup_windows.bat mot lan, sau do start_windows.bat.
+5) Mo http://127.0.0.1:5000, chon COM baud 921600, nhan Ket noi.
+6) PING phai co LCD=1. Neu LCD=0: kiem tra I2C, nguon, bien tro, mapping.
+7) Dung Chat/Voice: Bat den cuoi lop, ben trai va giua lop 50%.
+
+Khong kiem thu voi board that trong moi truong tao code. Phai thu voi mach nguon va LED tai thap truoc.

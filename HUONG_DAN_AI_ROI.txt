@@ -1,0 +1,42 @@
+SMART LIGHT ICTU - NỀN THÍCH NGHI (2) + AI NHẬN DIỆN NGƯỜI (3)
+
+1) Giải nén toàn bộ ZIP ra thư mục bất kỳ trên Windows.
+2) Chạy setup_windows.bat: tạo .venv, cài OpenCV, Flask, pyserial, Pillow;
+   đồng thời tải mô hình AI YOLOv8n ONNX ~12.8 MB có kiểm tra SHA256.
+3) Nếu setup báo không tải được mô hình, chạy cai_ai_model_windows.bat khi có mạng.
+   Hoặc tải trực tiếp mô hình:
+   https://huggingface.co/webml/yolov8n/resolve/main/onnx/yolov8n.onnx
+   đặt đúng tại models/yolov8n.onnx.
+4) Chạy start_windows.bat, mở http://127.0.0.1:5000, kết nối COM 921600.
+5) Dùng MANUAL thử PWM, kiểm tra mọi ROI hiển thị; đứng vào từng vùng,
+   chờ 2 lần nhận diện và kiểm tra người AI khung xanh trước khi bật AUTO.
+6) Sau khi AI đang chạy, bấm AUTO. Hệ thống tự bật vùng có người,
+   giữ trạng thái khoảng 4.5 giây sau khi mất người để tránh nhấp nháy.
+
+Nguyên lý:
+- YOLOv8n chạy trên PC bằng cv2.dnn, chỉ lấy lớp person; KHÔNG chạy AI trên ESP32.
+- Dùng điểm ở phần dưới khung người và overlap vùng chân để chọn DUY NHẤT 1 ROI
+  cho mỗi người, không lấy sự thay đổi pixel để ra lệnh LED.
+- Khi PWM thay đổi, bỏ qua ảnh trong 1.25 giây để camera ổn định phơi sáng.
+- Nền học chậm theo nhóm trạng thái PWM (tối đa 8 profile), chỉ khi
+  AI xác nhận không có người và không trong lúc thay đổi ánh sáng.
+  Sai lệch nền chỉ phục vụ theo dõi, không thể tự kích hoạt đèn.
+- AI chạy trong thread riêng; FPS camera UART và FPS AI không bắt buộc bằng nhau.
+- 2 lần AI phát hiện liên tiếp để bật, 4.5 giây không thấy để tắt.
+- Khi AI chưa cài/mất kết quả quá lâu, hệ thống không cho bật AUTO hoặc
+  tự về MANUAL, giữ mức PWM đã xác nhận trước đó (không tự tắt đột ngột).
+- Nếu bắt đầu trong bóng tối, camera không nhìn rõ người thì YOLO có thể
+  bỏ sót người; cần đảm bảo độ sáng tối thiểu/đèn dẫn hướng để AI nhìn thấy.
+- Ngưỡng AI=0.40, giữ trạng thái=4.5 giây; có thể hiệu chỉnh trong vision_ai.py.
+
+Giữ nguyên firmware ESP32-S3, LCD1602 SDA47/SCL21 và toàn bộ giao diện chat,
+điều khiển giọng nói, lệnh UART BATCH, các API Flask, 6 GPIO PWM.
+LƯU Ý: Model YOLOv8n phát hành theo giấy phép AGPL-3.0;
+kiểm tra điều khoản trước khi phân phối hoặc sử dụng trong thương mại.
+
+TÀI LIỆU MODEL:
+https://huggingface.co/webml/yolov8n/blob/main/onnx/yolov8n.onnx
+https://www.ultralytics.com/license
+
+GIỚI HẠN: Chưa đo kiểm với ESP32, LCD, camera thật và ONNX model trên PC người dùng.
+Không khẳng định tỷ lệ chính xác hay FPS AI thực tế. Vui lòng kiểm tra tại vị trí lắp đặt.
